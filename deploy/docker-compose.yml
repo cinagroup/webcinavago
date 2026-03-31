@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  vboxweb:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile
+    container_name: go-virtualbox-web
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+      - /var/run/vboxapi:/var/run/vboxapi
+    environment:
+      - TZ=Asia/Shanghai
+      - VBOX_HOST=host.docker.internal
+      - VBOX_PORT=18083
+    networks:
+      - vboxweb-net
+    depends_on:
+      - vboxwebsrv
+
+  vboxwebsrv:
+    image: linuxserver/virtualbox:7.2.0
+    container_name: virtualbox
+    restart: unless-stopped
+    privileged: true
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./vbox-config:/config
+      - ./vms:/vms
+    ports:
+      - "18083:18083"
+    networks:
+      - vboxweb-net
+
+networks:
+  vboxweb-net:
+    driver: bridge

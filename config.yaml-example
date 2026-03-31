@@ -1,0 +1,61 @@
+# Go VirtualBox Web 配置文件示例
+# 复制此文件为 config.yaml 并根据需要修改
+
+# 服务器配置
+server:
+  port: 8080              # 监听端口
+  mode: release           # 运行模式：debug, release, test
+
+# VirtualBox 配置
+vbox:
+  host: 127.0.0.1        # vboxwebsrv 主机地址
+  port: 18083            # vboxwebsrv 端口
+  username: vbox         # VirtualBox 系统用户
+  password: pass         # 用户密码
+  
+  # 多服务器配置（可选）
+  # servers:
+  #   - name: "本地服务器"
+  #     host: 127.0.0.1
+  #     port: 18083
+  #     username: vbox
+  #     password: pass
+  #     auth_master: true  # 用于认证的主服务器
+  #   - name: "远程服务器"
+  #     host: 192.168.1.100
+  #     port: 18083
+  #     username: vbox
+  #     password: pass
+
+# 认证配置
+auth:
+  type: builtin          # 认证类型：builtin, ldap, ad, mysql
+  session_timeout: 24h   # 会话超时时间
+  
+  # LDAP 配置（type=ldap 时使用）
+  # ldap_host: ldap.example.com
+  # ldap_port: 389
+  # ldap_base: dc=example,dc=com
+  # ldap_bind_dn: cn=admin,dc=example,dc=com
+  # ldap_password: password
+  
+  # MySQL 配置（type=mysql 时使用）
+  # mysql_dsn: user:password@tcp(127.0.0.1:3306)/vboxweb
+
+# 数据库配置
+database:
+  type: sqlite           # 数据库类型：sqlite, mysql, postgres
+  dsn: ./data/vboxweb.db # SQLite 文件路径
+  
+  # MySQL/PostgreSQL 配置（type=mysql 或 postgres 时使用）
+  # host: 127.0.0.1
+  # port: 3306
+  # database: vboxweb
+  # username: vboxweb
+  # password: password
+
+# 日志配置
+log:
+  level: info            # 日志级别：debug, info, warn, error
+  file: ./data/app.log   # 日志文件路径
+  max_age: 30            # 日志保留天数
